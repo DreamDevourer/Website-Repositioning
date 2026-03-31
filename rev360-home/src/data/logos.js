@@ -1,0 +1,15 @@
+export const logos = [
+  { src: 'https://rev360.cebra.la/hs-fs/hubfs/LOGO-1.jpg?width=1226&height=818&name=LOGO-1.jpg', alt: 'Cliente 1' },
+  { src: 'https://rev360.cebra.la/hs-fs/hubfs/LOGO-6.jpg?width=1226&height=818&name=LOGO-6.jpg', alt: 'Cliente 2' },
+  { src: 'https://rev360.cebra.la/hs-fs/hubfs/LOGO-9.jpg?width=1226&height=818&name=LOGO-9.jpg', alt: 'Cliente 3' },
+  { src: 'https://rev360.cebra.la/hs-fs/hubfs/LOGO-5.jpg?width=1226&height=818&name=LOGO-5.jpg', alt: 'Cliente 4' },
+  { src: 'https://rev360.cebra.la/hs-fs/hubfs/LOGO-8.jpg?width=1226&height=818&name=LOGO-8.jpg', alt: 'Cliente 5' },
+  { src: 'https://rev360.cebra.la/hs-fs/hubfs/LOGO-3.jpg?width=1226&height=818&name=LOGO-3.jpg', alt: 'Cliente 6' },
+  { src: 'https://rev360.cebra.la/hs-fs/hubfs/LOGO-10.jpg?width=1226&height=818&name=LOGO-10.jpg', alt: 'Cliente 7' },
+  { src: 'https://rev360.cebra.la/hs-fs/hubfs/LOGO-4.jpg?width=1226&height=818&name=LOGO-4.jpg', alt: 'Cliente 8' },
+  { src: 'https://rev360.cebra.la/hs-fs/hubfs/LOGO-14.jpg?width=1226&height=818&name=LOGO-14.jpg', alt: 'Cliente 9' },
+  { src: 'https://rev360.cebra.la/hs-fs/hubfs/LOGO-12.jpg?width=1226&height=818&name=LOGO-12.jpg', alt: 'Cliente 10' },
+  { src: 'https://rev360.cebra.la/hs-fs/hubfs/LOGO-11.jpg?width=1226&height=818&name=LOGO-11.jpg', alt: 'Cliente 11' },
+  { src: 'https://rev360.cebra.la/hs-fs/hubfs/LOGO-13.jpg?width=1226&height=818&name=LOGO-13.jpg', alt: 'Cliente 12' },
+  { src: 'https://rev360.cebra.la/hs-fs/hubfs/LOGO-2.jpg?width=1226&height=818&name=LOGO-2.jpg', alt: 'Cliente 13' },
+];

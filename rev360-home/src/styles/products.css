@@ -1,0 +1,31 @@
+      .product-icon {
+        width: 72px;
+        height: 72px;
+        background: #F2FCFF;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #3E9BBC;
+        font-size: 28px;
+        margin-bottom: 12px;
+      }
+      .badge-active {
+        display: inline-block;
+        background: rgba(253, 193, 0, 0.15);
+        color: #FDC100;
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        padding: 3px 10px;
+        border-radius: 12px;
+        margin-left: 8px;
+        vertical-align: middle;
+      }
+      .content-block .product-icon {
+        transition: transform 0.3s ease;
+      }
+      .content-block:hover .product-icon {
+        transform: scale(1.05);
+      }

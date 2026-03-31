@@ -1,0 +1,544 @@
+      /* === Base Section — White Background === */
+      .orbital-section {
+        background: #ffffff;
+        padding: 80px 0 60px;
+        overflow: hidden;
+        position: relative;
+      }
+      .orbital-header {
+        text-align: center;
+        margin-bottom: 50px;
+      }
+      .orbital-header .section-label {
+        display: inline-block;
+        text-transform: uppercase;
+        letter-spacing: 3px;
+        font-size: 12px;
+        font-weight: 700;
+        color: #3E9BBC;
+        margin-bottom: 16px;
+        font-family: "GothamPro", "Gotham Rounded", sans-serif;
+      }
+      .orbital-header h1 {
+        font-size: 42px;
+        line-height: 1.2;
+        max-width: 700px;
+        margin: 0 auto 16px;
+      }
+      .orbital-header p {
+        color: #555;
+        max-width: 600px;
+        margin: 0 auto;
+      }
+
+      /* === Orbital Visualization === */
+      .orbital-stage {
+        position: relative;
+        margin-bottom: 40px;
+      }
+      .orbital-system {
+        position: relative;
+        width: 100%;
+        max-width: 560px;
+        height: 420px;
+        margin: 0 auto;
+        perspective: 800px;
+      }
+
+      /* Center Planet */
+      .orbital-center {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        background: radial-gradient(circle at 40% 35%, #4AAFCC 0%, #3E9BBC 40%, #2A7A96 100%);
+        z-index: 10;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        cursor: default;
+        box-shadow: 0 8px 32px rgba(62,155,188,0.25);
+      }
+      .orbital-center::before {
+        content: '';
+        position: absolute;
+        inset: -20px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(62,155,188,0.15) 0%, transparent 70%);
+        animation: center-pulse 3s ease-in-out infinite;
+        pointer-events: none;
+      }
+      .orbital-center::after {
+        content: '';
+        position: absolute;
+        inset: -45px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(62,155,188,0.06) 0%, transparent 60%);
+        animation: center-pulse 3s ease-in-out infinite 1.5s;
+        pointer-events: none;
+      }
+      .center-label {
+        font-size: 9px;
+        font-weight: 700;
+        letter-spacing: 2.5px;
+        color: rgba(242,252,255,0.8) !important;
+        text-transform: uppercase;
+        margin-bottom: 2px;
+      }
+      .center-title {
+        font-size: 22px;
+        font-weight: 700;
+        color: #ffffff !important;
+        font-family: "GothamPro", "Gotham Rounded", sans-serif;
+      }
+
+      @keyframes center-pulse {
+        0%, 100% { opacity: 0.5; transform: scale(1); }
+        50%      { opacity: 1; transform: scale(1.12); }
+      }
+
+      /* Orbit Rings */
+      .orbit {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        border-radius: 50%;
+        border-style: solid;
+        border-width: 1.5px;
+        transform: translate(-50%, -50%) rotateX(65deg);
+        transform-style: preserve-3d;
+        transition: border-color 0.5s ease, box-shadow 0.5s ease, opacity 0.5s ease;
+      }
+      .orbit-1 {
+        width: 250px;
+        height: 250px;
+        border-color: rgba(73, 197, 220, 0.35);
+      }
+      .orbit-2 {
+        width: 360px;
+        height: 360px;
+        border-color: rgba(253, 193, 0, 0.3);
+      }
+      .orbit-3 {
+        width: 470px;
+        height: 470px;
+        border-color: rgba(62, 155, 188, 0.25);
+      }
+
+      /* Orbit highlight / dim states */
+      .orbit.highlighted {
+        border-width: 2px;
+      }
+      .orbit-1.highlighted {
+        border-color: rgba(73, 197, 220, 0.65);
+        box-shadow: 0 0 30px rgba(73, 197, 220, 0.08);
+      }
+      .orbit-2.highlighted {
+        border-color: rgba(253, 193, 0, 0.55);
+        box-shadow: 0 0 30px rgba(253, 193, 0, 0.06);
+      }
+      .orbit-3.highlighted {
+        border-color: rgba(62, 155, 188, 0.6);
+        box-shadow: 0 0 30px rgba(62, 155, 188, 0.08);
+      }
+      .orbit.dimmed {
+        border-color: rgba(0,0,0,0.05) !important;
+        box-shadow: none !important;
+      }
+      .orbit.dimmed .satellite {
+        opacity: 0.12;
+      }
+
+      /* === Satellite Illustrations === */
+      .satellite {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 60px;
+        height: 32px;
+        margin: -16px 0 0 -30px;
+        display: flex;
+        align-items: center;
+        gap: 2px;
+        cursor: pointer;
+        z-index: 5;
+        transition: opacity 0.5s ease;
+      }
+      .sat-body {
+        width: 32px;
+        height: 30px;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        font-size: 14px;
+        position: relative;
+        z-index: 2;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+      /* Antenna */
+      .sat-body::before {
+        content: '';
+        position: absolute;
+        top: -7px;
+        left: 50%;
+        width: 2px;
+        height: 6px;
+        transform: translateX(-50%);
+        border-radius: 1px;
+      }
+      .sat-body::after {
+        content: '';
+        position: absolute;
+        top: -11px;
+        left: 50%;
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        transform: translateX(-50%);
+      }
+      /* Solar panels with grid pattern */
+      .sat-panel-l,
+      .sat-panel-r {
+        width: 12px;
+        height: 22px;
+        border-radius: 2px;
+        flex-shrink: 0;
+        background-image:
+          repeating-linear-gradient(0deg, transparent, transparent 6px, rgba(255,255,255,0.25) 6px, rgba(255,255,255,0.25) 7px),
+          repeating-linear-gradient(90deg, transparent, transparent 5px, rgba(255,255,255,0.15) 5px, rgba(255,255,255,0.15) 6px);
+      }
+      .satellite:hover .sat-body { transform: scale(1.15); }
+
+      /* Orbit 1 satellite colors (cyan) */
+      .orbit-1 .sat-body { background: #49C5DC; box-shadow: 0 3px 14px rgba(73, 197, 220, 0.35); }
+      .orbit-1 .sat-body::before { background: #49C5DC; }
+      .orbit-1 .sat-body::after { background: #49C5DC; }
+      .orbit-1 .sat-panel-l,
+      .orbit-1 .sat-panel-r { background-color: #49C5DC; opacity: 0.55; }
+      .orbit-1 .satellite { animation: orbit-rotate-1 22s linear infinite; }
+      .orbit-1 .sat-b { animation-delay: -7.33s; }
+      .orbit-1 .sat-c { animation-delay: -14.66s; }
+
+      /* Orbit 2 satellite colors (gold) */
+      .orbit-2 .sat-body { background: #E5AE00; box-shadow: 0 3px 14px rgba(253, 193, 0, 0.3); }
+      .orbit-2 .sat-body::before { background: #E5AE00; }
+      .orbit-2 .sat-body::after { background: #E5AE00; }
+      .orbit-2 .sat-panel-l,
+      .orbit-2 .sat-panel-r { background-color: #E5AE00; opacity: 0.5; }
+      .orbit-2 .satellite { animation: orbit-rotate-2 32s linear infinite; }
+      .orbit-2 .sat-b { animation-delay: -10.66s; }
+      .orbit-2 .sat-c { animation-delay: -21.33s; }
+
+      /* Orbit 3 satellite colors (teal) */
+      .orbit-3 .sat-body { background: #3E9BBC; box-shadow: 0 3px 14px rgba(62, 155, 188, 0.35); }
+      .orbit-3 .sat-body::before { background: #3E9BBC; }
+      .orbit-3 .sat-body::after { background: #3E9BBC; }
+      .orbit-3 .sat-panel-l,
+      .orbit-3 .sat-panel-r { background-color: #3E9BBC; opacity: 0.5; }
+      .orbit-3 .satellite { animation: orbit-rotate-3 42s linear infinite; }
+      .orbit-3 .sat-b { animation-delay: -14s; }
+      .orbit-3 .sat-c { animation-delay: -28s; }
+
+      /* Orbit keyframes — rotate around ring center, counter-rotate to keep icons upright */
+      @keyframes orbit-rotate-1 {
+        from { transform: rotate(0deg) translateX(125px) rotate(0deg); }
+        to   { transform: rotate(360deg) translateX(125px) rotate(-360deg); }
+      }
+      @keyframes orbit-rotate-2 {
+        from { transform: rotate(0deg) translateX(180px) rotate(0deg); }
+        to   { transform: rotate(360deg) translateX(180px) rotate(-360deg); }
+      }
+      @keyframes orbit-rotate-3 {
+        from { transform: rotate(0deg) translateX(235px) rotate(0deg); }
+        to   { transform: rotate(360deg) translateX(235px) rotate(-360deg); }
+      }
+
+      /* Ambient Particles */
+      .orbital-particle {
+        position: absolute;
+        border-radius: 50%;
+        background: rgba(62,155,188,0.07);
+        pointer-events: none;
+      }
+      .orbital-particle:nth-child(1) { width: 3px; height: 3px; top: 12%; left: 8%; animation: particle-drift 18s ease-in-out infinite; }
+      .orbital-particle:nth-child(2) { width: 2px; height: 2px; top: 78%; left: 15%; animation: particle-drift 24s ease-in-out infinite 3s; }
+      .orbital-particle:nth-child(3) { width: 4px; height: 4px; top: 25%; right: 10%; animation: particle-drift 20s ease-in-out infinite 6s; }
+      .orbital-particle:nth-child(4) { width: 2px; height: 2px; top: 65%; right: 18%; animation: particle-drift 22s ease-in-out infinite 9s; }
+      .orbital-particle:nth-child(5) { width: 3px; height: 3px; top: 45%; left: 5%; animation: particle-drift 26s ease-in-out infinite 12s; }
+
+      @keyframes particle-drift {
+        0%, 100% { transform: translate(0, 0); opacity: 0.08; }
+        25%      { transform: translate(15px, -20px); opacity: 0.18; }
+        50%      { transform: translate(-10px, 10px); opacity: 0.06; }
+        75%      { transform: translate(20px, 15px); opacity: 0.15; }
+      }
+
+      /* Scroll-triggered entry */
+      .orbital-system {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+      }
+      .orbital-system.in-view {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .orbital-system .orbit {
+        opacity: 0;
+        transition: opacity 0.6s ease-out, border-color 0.5s ease, box-shadow 0.5s ease;
+      }
+      .orbital-system.in-view .orbit-1 { opacity: 1; transition-delay: 0.3s; }
+      .orbital-system.in-view .orbit-2 { opacity: 1; transition-delay: 0.5s; }
+      .orbital-system.in-view .orbit-3 { opacity: 1; transition-delay: 0.7s; }
+      .orbital-system .satellite {
+        opacity: 0;
+      }
+      .orbital-system.in-view .satellite {
+        opacity: 1;
+        transition: opacity 0.4s ease-out;
+      }
+      .orbital-system.in-view .orbit-1 .satellite { transition-delay: 0.6s; }
+      .orbital-system.in-view .orbit-2 .satellite { transition-delay: 0.8s; }
+      .orbital-system.in-view .orbit-3 .satellite { transition-delay: 1.0s; }
+
+      /* Hover pause */
+      .orbital-system.paused .satellite { animation-play-state: paused; }
+
+      /* === Layer Selector Tabs === */
+      .layer-selector {
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+        margin-top: 30px;
+        position: relative;
+      }
+      .layer-tab {
+        background: #F7F9FA;
+        border: 1px solid rgba(0,0,0,0.08);
+        border-radius: 30px;
+        padding: 10px 22px;
+        color: #555;
+        font-family: "GothamPro", "Gotham Rounded", sans-serif;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        letter-spacing: 0.5px;
+      }
+      .layer-tab:hover {
+        background: #EFF1F3;
+        color: #33475B;
+      }
+      .layer-tab.active { font-weight: 700; }
+      .layer-tab[data-layer="1"].active {
+        background: rgba(73, 197, 220, 0.12);
+        border-color: rgba(73, 197, 220, 0.4);
+        color: #2A8FA8;
+      }
+      .layer-tab[data-layer="2"].active {
+        background: rgba(253, 193, 0, 0.1);
+        border-color: rgba(253, 193, 0, 0.4);
+        color: #B38A00;
+      }
+      .layer-tab[data-layer="3"].active {
+        background: rgba(62, 155, 188, 0.12);
+        border-color: rgba(62, 155, 188, 0.4);
+        color: #2C7A96;
+      }
+
+      /* === Detail Panels === */
+      .orbital-details {
+        max-width: 680px;
+        margin: 40px auto 0;
+      }
+      .layer-detail {
+        opacity: 0;
+        max-height: 0;
+        overflow: hidden;
+        transform: translateY(16px);
+        transition: opacity 0.4s ease-out, transform 0.4s ease-out, max-height 0.5s ease-out;
+        pointer-events: none;
+      }
+      .layer-detail.active {
+        opacity: 1;
+        max-height: 600px;
+        transform: translateY(0);
+        pointer-events: all;
+      }
+      .layer-detail-inner {
+        background: #F7F9FA;
+        border: 1px solid rgba(0,0,0,0.06);
+        border-radius: 16px;
+        padding: 32px 36px;
+      }
+      .layer-detail-header {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        margin-bottom: 16px;
+      }
+      .layer-detail .layer-icon {
+        width: 52px;
+        height: 52px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        font-size: 20px;
+        color: #fff;
+      }
+      .layer-detail-1 .layer-icon { background: #49C5DC; box-shadow: 0 4px 16px rgba(73, 197, 220, 0.25); }
+      .layer-detail-2 .layer-icon { background: #E5AE00; box-shadow: 0 4px 16px rgba(253, 193, 0, 0.2); }
+      .layer-detail-3 .layer-icon { background: #3E9BBC; box-shadow: 0 4px 16px rgba(62, 155, 188, 0.25); }
+      .layer-detail .layer-number {
+        font-family: "GothamPro", "Gotham Rounded", sans-serif;
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        margin-bottom: 4px;
+      }
+      .layer-detail-1 .layer-number { color: #49C5DC !important; }
+      .layer-detail-2 .layer-number { color: #D4A000 !important; }
+      .layer-detail-3 .layer-number { color: #3E9BBC !important; }
+      .layer-detail h4 {
+        font-size: 22px;
+        margin: 0;
+        color: #33475B;
+      }
+      .layer-detail .paragrafo {
+        color: #555 !important;
+        font-size: 16px;
+        line-height: 1.7;
+      }
+      .layer-detail .layer-what {
+        margin-top: 18px;
+        padding-top: 18px;
+        border-top: 1px solid rgba(0,0,0,0.06);
+      }
+      .layer-detail .layer-what-title {
+        font-family: "GothamPro", "Gotham Rounded", sans-serif;
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        color: #33475B !important;
+        margin-bottom: 10px;
+      }
+      .layer-detail .layer-what ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6px 20px;
+      }
+      .layer-detail .layer-what ul li {
+        font-size: 14px;
+        color: #555 !important;
+        padding: 4px 0;
+      }
+      .layer-detail .layer-what ul li::before {
+        content: "\2192";
+        margin-right: 8px;
+        color: #999;
+      }
+      .layer-detail .frentes-text {
+        margin-top: 14px;
+        font-size: 14px;
+        color: #666 !important;
+      }
+      .layer-detail .frentes-text strong {
+        color: #33475B !important;
+      }
+
+      /* === Responsive === */
+      @media (max-width: 768px) {
+        .orbital-section {
+          padding: 50px 0 40px;
+        }
+        .orbital-header h1 {
+          font-size: 28px;
+        }
+        .orbital-system {
+          height: 300px;
+          max-width: 320px;
+          perspective: none;
+        }
+        .orbit {
+          transform: translate(-50%, -50%);
+        }
+        .orbit-1 { width: 160px; height: 160px; }
+        .orbit-2 { width: 225px; height: 225px; }
+        .orbit-3 { width: 285px; height: 285px; }
+        .satellite {
+          animation: none !important;
+        }
+        .sat-panel-l, .sat-panel-r { display: none; }
+        .satellite {
+          width: 30px;
+          height: 30px;
+          margin: -15px 0 0 -15px;
+          justify-content: center;
+        }
+        .sat-body {
+          width: 30px;
+          height: 30px;
+          border-radius: 50%;
+          font-size: 12px;
+        }
+        .sat-body::before, .sat-body::after { display: none; }
+        /* Position satellites statically on mobile */
+        .orbit-1 .sat-a { transform: translateX(80px); }
+        .orbit-1 .sat-b { transform: rotate(120deg) translateX(80px) rotate(-120deg); }
+        .orbit-1 .sat-c { transform: rotate(240deg) translateX(80px) rotate(-240deg); }
+        .orbit-2 .sat-a { transform: translateX(112px); }
+        .orbit-2 .sat-b { transform: rotate(120deg) translateX(112px) rotate(-120deg); }
+        .orbit-2 .sat-c { transform: rotate(240deg) translateX(112px) rotate(-240deg); }
+        .orbit-3 .sat-a { transform: translateX(142px); }
+        .orbit-3 .sat-b { transform: rotate(120deg) translateX(142px) rotate(-120deg); }
+        .orbit-3 .sat-c { transform: rotate(240deg) translateX(142px) rotate(-240deg); }
+        .orbital-center {
+          width: 80px;
+          height: 80px;
+        }
+        .center-label { font-size: 7px; letter-spacing: 1.5px; }
+        .center-title { font-size: 16px; }
+        .layer-selector {
+          flex-wrap: wrap;
+          gap: 8px;
+        }
+        .layer-tab {
+          font-size: 12px;
+          padding: 8px 16px;
+        }
+        .layer-detail-inner {
+          padding: 24px 20px;
+        }
+        .layer-detail .layer-what ul {
+          grid-template-columns: 1fr;
+        }
+        .orbital-particle { display: none; }
+      }
+
+      /* === Reduced Motion === */
+      @media (prefers-reduced-motion: reduce) {
+        .satellite { animation: none !important; }
+        .orbital-center::before,
+        .orbital-center::after { animation: none !important; }
+        .orbital-particle { animation: none !important; }
+        .layer-detail { transition: none !important; }
+        .orbital-system { transition: none !important; }
+        .orbital-system .orbit { transition: none !important; }
+        .orbital-system.in-view { opacity: 1; transform: none; }
+        .orbital-system.in-view .orbit { opacity: 1; }
+        .orbital-system.in-view .satellite { opacity: 1; }
+      }
